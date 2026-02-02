@@ -4,6 +4,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/app",
+    "rootDir": "./src", // afecit: Quan defineixes un outDir (on es guarden els fitxers compilats), TypeScript necessita saber exactament quina és l'arrel dels teus fitxers font (rootDir) per mantenir la mateixa estructura de carpetes quan fa la traducció de TypeScript a JavaScript.
     "types": []
   },
   "include": [

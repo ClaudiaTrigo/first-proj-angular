@@ -1,59 +1,90 @@
-# 02Bases
+# 🚀 Angular Bases: Modern Development Patterns
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.1.
+Este proyecto es una guía práctica y evolutiva sobre los fundamentos de **Angular**, desarrollada para explorar y dominar las características más recientes del framework. Se enfoca en la transición hacia aplicaciones más ligeras, reactivas y eficientes.
 
-## Development server
+## 🛠️ Tecnologías y Conceptos Implementados
 
-To start a local development server, run:
+* **Angular v17+ (Standalone Architecture):** Implementación de componentes independientes que eliminan la redundancia de los módulos tradicionales, simplificando el árbol de dependencias.
+* **Reactividad con Signals:** Gestión de estado de grano fino utilizando `signal()`, aprovechando los métodos `set()` y `update()` para una detección de cambios optimizada.
+* **Routing Modular:** Configuración de rutas escalables mediante `provideRouter` para la navegación entre vistas sin recarga de página.
+* **Directivas y Control Flow:** Uso de enlaces de eventos y propiedades para una interactividad fluida entre el DOM y la lógica de TypeScript.
+* **UI/UX con Bootstrap 5:** Integración de frameworks de CSS modernos para un diseño responsive y componentes estilizados.
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 📂 Estructura de Componentes Clave
 
-## Code scaffolding
+### 1. Counter Module (`app-counter`)
+Un ejemplo práctico de gestión de estado numérico.
+* **Lógica de Señales:** Se demuestra el uso de `update()` para cálculos basados en el estado anterior y `set()` para reinicios forzados.
+* **Prioridad de Renderizado:** Nota técnica sobre la precedencia de `templateUrl` sobre `template` en los metadatos del decorador `@Component`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+* **Nota Técnica:** En este componente se demuestra que, si coexisten `template` y `templateUrl` en el decorador, Angular prioriza el archivo externo (`templateUrl`).
 
-```bash
-ng generate component component-name
-```
+### 2. Hero Management (`Hero`)
+Gestión de datos de strings y lógica de presentación.
+* **Propiedades Computadas:** Implementación de métodos para la descripción dinámica de héroes basada en el estado actual de sus señales.
+* **Estilos Encapsulados:** Uso de selectores CSS específicos para transformaciones de texto (capitalización) sin afectar al resto de la aplicación.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## 🌐 Navegación y Rutas
 
-## Building
+La aplicación utiliza el `provideRouter` de Angular para gestionar la navegación entre componentes. Una vez que el servidor esté corriendo en `http://localhost:4200/`, puedes explorar las siguientes secciones:
 
-To build the project run:
+* **Vista Principal (Contador):** Accesible directamente en la raíz de la aplicación.
+* **Sección de Héroes:** Para visualizar este componente, añade la ruta al final de la URL: `http://localhost:4200/hero`.
 
-```bash
-ng build
-```
+---
+## 📂 Estructura de Archivos del Proyecto
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+src/
+├── app/
+│   ├── pages/
+│   │   ├── counter/         # Lógica del contador con Signals
+│   │   └── hero/            # Gestión de estado de héroes
+│   ├── app.routes.ts        # Definición de rutas de la SPA
+│   ├── app.config.ts        # Configuración global de providers
+│   └── app.ts               # Componente raíz (Shell)
+├── index.html               # Punto de entrada con Bootstrap 5
+└── styles.css               # Estilos globales y normalización
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 🔧 Configuración y Ejecución
 
-```bash
-ng test
-```
+### Requisitos Previos
+* Node.js y npm instalados.
+* Angular CLI instalado globalmente (`npm install -g @angular/cli`).
 
-## Running end-to-end tests
+### Instalación
+1. Clonar el repositorio.
 
-For end-to-end (e2e) testing, run:
+    ```bash
+    git clone <https://github.com/ClaudiaTrigo/first-proj-angular.git>
+    ```
 
-```bash
-ng e2e
-```
+2. Instalar dependencias:
+    ```bash
+    npm install
+    ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### 🚀 Flujo de Trabajo en Desarrollo
 
-## Additional Resources
+Para iniciar el servidor de desarrollo con recarga en tiempo real (HMR):
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+    ```bash
+    ng serve
+    ``` 
+
+## ✍️ Autoría y Contacto
+
+Proyecto desarrollado por **Claudia Trigo**.
+
+Si tienes alguna sugerencia o quieres charlar sobre Angular, ¡no dudes en contactarme!
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/claudia-trigo/)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ClaudiaTrigo)
+
+---
+*Este proyecto es parte de mi proceso de aprendizaje continuo en el ecosistema de Angular.*
