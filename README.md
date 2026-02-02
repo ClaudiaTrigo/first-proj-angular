@@ -34,21 +34,6 @@ La aplicación utiliza el `provideRouter` de Angular para gestionar la navegaci�
 
 * **Vista Principal (Contador):** Accesible directamente en la raíz de la aplicación.
 * **Sección de Héroes:** Para visualizar este componente, añade la ruta al final de la URL: `http://localhost:4200/hero`.
-
----
-## 📂 Estructura de Archivos del Proyecto
-
-src/
-├── app/
-│   ├── pages/
-│   │   ├── counter/         # Lógica del contador con Signals
-│   │   └── hero/            # Gestión de estado de héroes
-│   ├── app.routes.ts        # Definición de rutas de la SPA
-│   ├── app.config.ts        # Configuración global de providers
-│   └── app.ts               # Componente raíz (Shell)
-├── index.html               # Punto de entrada con Bootstrap 5
-└── styles.css               # Estilos globales y normalización
-
 ---
 
 ## 🔧 Configuración y Ejecución
