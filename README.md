@@ -5,9 +5,10 @@ Este proyecto es una guía práctica y evolutiva sobre los fundamentos de **Angu
 ## 🛠️ Tecnologías y Conceptos Implementados
 
 * **Angular v17+ (Standalone Architecture):** Implementación de componentes independientes que eliminan la redundancia de los módulos tradicionales, simplificando el árbol de dependencias.
-* **Reactividad con Signals:** Gestión de estado de grano fino utilizando `signal()`, aprovechando los métodos `set()` y `update()` para una detección de cambios optimizada.
-* **Routing Modular:** Configuración de rutas escalables mediante `provideRouter` para la navegación entre vistas sin recarga de página.
-* **Directivas y Control Flow:** Uso de enlaces de eventos y propiedades para una interactividad fluida entre el DOM y la lógica de TypeScript.
+* **Reactividad con Signals:** Gestión de estado de grano fino utilizando `signal()`, `computed()` y los métodos `set()` y `update()` para una detección de cambios optimizada.
+* **Control Flow con `@for`:** Uso del nuevo bloque de control de flujo para el renderizado eficiente de listas.
+* **Routing Modular:** Configuración de rutas escalables mediante `provideRouter` y directivas como `routerLink` y `routerLinkActive`.
+* **Enlace de Clases Condicional:** Aplicación de estilos dinámicos con la sintaxis `[class.nombre-clase]`.
 * **UI/UX con Bootstrap 5:** Integración de frameworks de CSS modernos para un diseño responsive y componentes estilizados.
 
 ---
@@ -23,8 +24,15 @@ Un ejemplo práctico de gestión de estado numérico.
 
 ### 2. Hero Management (`Hero`)
 Gestión de datos de strings y lógica de presentación.
-* **Propiedades Computadas:** Implementación de métodos para la descripción dinámica de héroes basada en el estado actual de sus señales.
+* **Propiedades Computadas (`computed`):** Implementación de `heroDescription` para la descripción dinámica de héroes basada en el estado actual de sus señales.
 * **Estilos Encapsulados:** Uso de selectores CSS específicos para transformaciones de texto (capitalización) sin afectar al resto de la aplicación.
+
+### 3. Dragonball Page
+Un componente para gestionar una lista de personajes, permitiendo agregar nuevos elementos y visualizar sus propiedades.
+* **Renderizado de Listas con `@for`:** Uso del nuevo bloque de control de flujo para iterar y mostrar una lista de personajes de forma eficiente.
+* **Gestión de Estado con `signal`:** La lista de personajes se gestiona como una señal (`signal<Characters[]>`).
+* **Formulario de Agregación:** Incluye un formulario para capturar el nombre y poder de un nuevo personaje.
+* **Estilos Condicionales:** Aplicación de clases CSS dinámicas (`[class.text-danger]`) basadas en el poder del personaje.
 
 ---
 
@@ -32,22 +40,9 @@ Gestión de datos de strings y lógica de presentación.
 
 La aplicación utiliza el `provideRouter` de Angular para gestionar la navegación entre componentes. Una vez que el servidor esté corriendo en `http://localhost:4200/`, puedes explorar las siguientes secciones:
 
-* **Vista Principal (Contador):** Accesible directamente en la raíz de la aplicación.
-* **Sección de Héroes:** Para visualizar este componente, añade la ruta al final de la URL: `http://localhost:4200/hero`.
-
----
-## 📂 Estructura de Archivos del Proyecto
-
-src/
-├── app/
-│   ├── pages/
-│   │   ├── counter/         # Lógica del contador con Signals
-│   │   └── hero/            # Gestión de estado de héroes
-│   ├── app.routes.ts        # Definición de rutas de la SPA
-│   ├── app.config.ts        # Configuración global de providers
-│   └── app.ts               # Componente raíz (Shell)
-├── index.html               # Punto de entrada con Bootstrap 5
-└── styles.css               # Estilos globales y normalización
+* **Vista Principal (Contador):** Accesible directamente en la raíz de la aplicación (`/`).
+* **Sección de Héroes:** Para visualizar este componente, navega a `http://localhost:4200/hero`.
+* **Sección de Dragonball:** Para visualizar este componente, navega a `http://localhost:4200/dragonball`.
 
 ---
 
